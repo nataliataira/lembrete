@@ -1,6 +1,6 @@
 const LembreteEntrada = () => {
     return (
-        <div className="row g-2 justify-content-center bg-primary">
+        <div className="row g-2 justify-content-center">
             <div className="col-12 col-md-8">
                 <input 
                 type="text" 
