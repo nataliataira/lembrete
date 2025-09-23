@@ -8,7 +8,15 @@ const LembreteItem = ( props ) => {
                 <i className="fa-regular fa-star"></i>
             </div>
             <div className="col-2">
-                <i className="fa-solid fa-trash"></i>
+                <button
+                type="button"
+                className="btn btn-link p-0 w-100"
+                onClick={props.remove}
+                title="Remover"
+                style={{ textDecoration: "none", cursor: "pointer" }}
+                >
+                    <i className="fa-solid fa-trash"></i>
+                </button>
             </div>
         </div>
     )

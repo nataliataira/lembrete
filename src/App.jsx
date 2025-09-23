@@ -24,16 +24,25 @@ class App extends Component {
     }));
   };
 
+  remove = (posicao) => {
+    this.setState((listaAnterior) => ({
+      lembretes: listaAnterior.lembretes.filter((_, i) => i !== posicao)
+    }));
+  };
+
   render() {
     return (
       <div className="container">
         <div className="row my-2 py-2 g-2">
           <div className="col-12 col-lg-10 col-xxl-8 mx-auto text-center">
-            <LembreteLista itens={this.state.lembretes} />
+            <LembreteLista 
+            itens={this.state.lembretes} 
+            remove={this.remove}
+            />
             <LembreteEntrada
-              valor={this.state.texto}
-              novoLembrete={this.novoLembrete}
-              adiciona={this.adiciona}
+            valor={this.state.texto}
+            novoLembrete={this.novoLembrete}
+            adiciona={this.adiciona}
             />
           </div>
         </div>
