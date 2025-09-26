@@ -55,17 +55,17 @@ class App extends Component {
     return (
       <div className="container">
         <div className="row my-2 py-2 g-2">
-          <div className="col-12 col-lg-10 col-xxl-8 mx-auto text-center">
-
-            <button
-              type="button"
-              className="btn btn-outline-primary btn-sm mb-3"
-              onClick={this.alternarFiltro}
-              title={this.state.filtro === "favoritos" ? "Mostrar todos" : "Mostrar apenas favoritos"}
-            >
-              {this.state.filtro === "favoritos" ? "Mostrar todos" : "Mostrar favoritos"}
-            </button>
-
+          <div className="col-12 col-lg-10 col-xxl-8 mx-auto">
+            <div className="text-center mb-3">
+              <button
+                type="button"
+                className="btn btn-outline-primary btn-sm mb-3 flex"
+                onClick={this.alternarFiltro}
+                title={this.state.filtro === "favoritos" ? "Mostrar todos" : "Mostrar apenas favoritos"}
+              >
+                {this.state.filtro === "favoritos" ? "Mostrar todos" : "Mostrar favoritos"}
+              </button>
+            </div>
             <LembreteLista
               itens={itensFiltrados}
               removerLembrete={this.removerLembrete}
