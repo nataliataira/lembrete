@@ -1,4 +1,4 @@
-const LembreteEntrada = ({ valor, novoLembrete, adiciona }) => {
+const LembreteEntrada = ({ valor, atualizarTexto, adicionarLembrete }) => {
     return (
         <div className="row g-2 justify-content-center">
             <div className="col-12 col-md-8">
@@ -7,13 +7,13 @@ const LembreteEntrada = ({ valor, novoLembrete, adiciona }) => {
                 className="rounded w-100 border border-primary text-center"
                 placeholder="Digite seu Lembrete"
                 value={valor}
-                onChange={novoLembrete}
+                onChange={atualizarTexto}
                 />
             </div>
             <div className="col-12 col-md-8 ">
                 <button 
                 className="rounded w-100 border border-primary"
-                onClick={adiciona}
+                onClick={adicionarLembrete}
                 >
                     OK
                 </button>

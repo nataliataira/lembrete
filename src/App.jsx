@@ -7,41 +7,41 @@ class App extends Component {
     super(props);
     this.state = {
       lembretes: [],
-      texto: "",
+      textoAtual: "",
       filtro: "todos"
     };
   }
 
-  novoLembrete = (e) => {
-    this.setState({ texto: e.target.value });
+  atualizarTexto = (e) => {
+    this.setState({ textoAtual: e.target.value });
   };
 
-  adiciona = () => {
-    const tituloNovo = this.state.texto;
+  adicionarLembrete = () => {
+    const tituloNovo = this.state.textoAtual;
     if (!tituloNovo) return;
-    this.setState((listaAnterior) => ({
-      lembretes: listaAnterior.lembretes.concat({ titulo: tituloNovo, favorito: false }),
-      texto: ""
+    this.setState((estadoAnterior) => ({
+      lembretes: estadoAnterior.lembretes.concat({ titulo: tituloNovo, favorito: false }),
+      textoAtual: ""
     }));
   };
 
-  remove = (posicao) => {
-    this.setState((listaAnterior) => ({
-      lembretes: listaAnterior.lembretes.filter((_, i) => i !== posicao)
+  removerLembrete = (indice) => {
+    this.setState((estadoAnterior) => ({
+      lembretes: estadoAnterior.lembretes.filter((_, i) => i !== indice)
     }));
   };
 
-  mudaFavorito = (posicao) => {
-    this.setState((listaAnterior) => ({
-      lembretes: listaAnterior.lembretes.map((item, i) =>
-        i === posicao ? { titulo: item.titulo, favorito: !item.favorito } : item
+  alternarFavorito = (indice) => {
+    this.setState((estadoAnterior) => ({
+      lembretes: estadoAnterior.lembretes.map((item, i) =>
+        i === indice ? { titulo: item.titulo, favorito: !item.favorito } : item
       )
     }));
   };
 
   alternarFiltro = () => {
-    this.setState((listaAnterior) => ({
-      filtro: listaAnterior.filtro === "favoritos" ? "todos" : "favoritos"
+    this.setState((estadoAnterior) => ({
+      filtro: estadoAnterior.filtro === "favoritos" ? "todos" : "favoritos"
     }));
   };
 
@@ -68,13 +68,13 @@ class App extends Component {
 
             <LembreteLista
               itens={itensFiltrados}
-              remove={this.remove}
-              mudaFavorito={this.mudaFavorito}
+              removerLembrete={this.removerLembrete}
+              alternarFavorito={this.alternarFavorito}
             />
             <LembreteEntrada
-              valor={this.state.texto}
-              novoLembrete={this.novoLembrete}
-              adiciona={this.adiciona}
+              valor={this.state.textoAtual}
+              atualizarTexto={this.atualizarTexto}
+              adicionarLembrete={this.adicionarLembrete}
             />
           </div>
         </div>

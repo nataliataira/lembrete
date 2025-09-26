@@ -1,23 +1,23 @@
-const LembreteItem = (props) => {
+const LembreteItem = ({ titulo, favorito, removerLembrete, alternarFavorito }) => {
   return (
     <div className="row g-2 justify-content-center p">
-      <div className="col-8">{props.titulo}</div>
+      <div className="col-8">{titulo}</div>
       <div className="col-2">
         <button
           type="button"
           className="btn btn-link p-0 w-100"
-          onClick={props.mudaFavorito}
-          title={props.favorito ? "Desfavoritar" : "Favoritar"}
+          onClick={alternarFavorito}
+          title={favorito ? "Desfavoritar" : "Favoritar"}
           style={{ textDecoration: "none", cursor: "pointer", fontSize: "1.25rem" }}
         >
-          <i className={props.favorito ? "fa-solid fa-star" : "fa-regular fa-star"}></i>
+          <i className={favorito ? "fa-solid fa-star" : "fa-regular fa-star"}></i>
         </button>
       </div>
       <div className="col-2">
         <button
           type="button"
           className="btn btn-link p-0 w-100"
-          onClick={props.remove}
+          onClick={removerLembrete}
           title="Remover"
           style={{ textDecoration: "none", cursor: "pointer" }}
         >
