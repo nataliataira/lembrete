@@ -7,7 +7,8 @@ class App extends Component {
     super(props);
     this.state = {
       lembretes: [],
-      texto: ""
+      texto: "",
+      filtro: "todos"
     };
   }
 
@@ -38,13 +39,35 @@ class App extends Component {
     }));
   };
 
+  alternarFiltro = () => {
+    this.setState((listaAnterior) => ({
+      filtro: listaAnterior.filtro === "favoritos" ? "todos" : "favoritos"
+    }));
+  };
+
   render() {
+
+    const itensFiltrados =
+      this.state.filtro === "favoritos"
+        ? this.state.lembretes.filter((x) => x.favorito)
+        : this.state.lembretes;
+
     return (
       <div className="container">
         <div className="row my-2 py-2 g-2">
           <div className="col-12 col-lg-10 col-xxl-8 mx-auto text-center">
+
+            <button
+              type="button"
+              className="btn btn-outline-primary btn-sm mb-3"
+              onClick={this.alternarFiltro}
+              title={this.state.filtro === "favoritos" ? "Mostrar todos" : "Mostrar apenas favoritos"}
+            >
+              {this.state.filtro === "favoritos" ? "Mostrar todos" : "Mostrar favoritos"}
+            </button>
+
             <LembreteLista
-              itens={this.state.lembretes}
+              itens={itensFiltrados}
               remove={this.remove}
               mudaFavorito={this.mudaFavorito}
             />
